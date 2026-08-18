@@ -1,0 +1,48 @@
+/* Deckled top edge on the letter panel — a torn-paper feel via a repeating triangle mask */
+.deckle-edge {
+  position: relative;
+}
+.deckle-edge::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: inherit;
+  background-color: #FAF7F1;
+  -webkit-mask-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 3px,
+    #000 3px 9px
+  );
+  mask-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 3px,
+    #000 3px 9px
+  );
+}
+
+/* Wax seal — settles in with a small overshoot when the letter is ready */
+.seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #8a3f3f, #6E2E2E 70%);
+  border: 2px solid #9C7A3C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(28, 35, 43, 0.25);
+  animation: seal-settle 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.seal svg { width: 18px; height: 18px; }
+
+@keyframes seal-settle {
+  0% { transform: scale(0.4) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal { animation: none; }
+}
