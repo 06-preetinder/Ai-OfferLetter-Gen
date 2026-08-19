@@ -2,7 +2,7 @@
 
 A RAG-based offer letter generator: given a candidate name, it pulls their record from an employee dataset, retrieves relevant company policy from indexed PDFs, and generates a formatted offer letter — with a deterministic (non-LLM) salary breakdown, a summarization agent, and a template-based fallback if the LLM is unavailable.
 
-**Live demo:** _add your Render URL here once deployed_
+**Live demo:** https://ai-offerletter-gen.onrender.com
 
 ## Features
 
